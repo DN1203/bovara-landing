@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bovara - Affordable Serum-Free Culture Media</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0A4D3C;
+            --primary-light: #0D6B51;
+            --accent: #E8B55D;
+            --bg: #FDFCF8;
+            --bg-alt: #F5F2EA;
+            --text: #1A1A1A;
+            --text-light: #4A4A4A;
+            --border: #D4CFC0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'IBM Plex Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated gradient background */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, #FDFCF8 0%, #F5F2EA 50%, #EBE8DC 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            top: -25%;
+            left: -25%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(10, 77, 60, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(232, 181, 93, 0.12) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(2deg); }
+            66% { transform: translate(-20px, 20px) rotate(-2deg); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(253, 252, 248, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 1.5rem 0;
+            z-index: 100;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 400;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-cta {
+            background: var(--primary);
+            color: white;
+            padding: 0.75rem 1.75rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            border: 2px solid var(--primary);
+        }
+
+        .nav-cta:hover {
+            background: var(--primary-light);
+            border-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(10, 77, 60, 0.2);
+        }
+
+        .hero-content {
+            padding: 8rem 0 4rem;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--primary);
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            line-height: 1.1;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.35rem);
+            color: var(--text-light);
+            margin-bottom: 3rem;
+            max-width: 700px;
+            font-weight: 300;
+            animation: fadeInUp 0.8s ease-out 0.8s both;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 1s both;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+            border: 2px solid var(--primary);
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+            border-color: var(--primary-light);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(10, 77, 60, 0.25);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            padding: 1rem 2.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+            border: 2px solid var(--primary);
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(10, 77, 60, 0.15);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 5rem;
+            animation: fadeInUp 0.8s ease-out 1.2s both;
+        }
+
+        .stat-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border-color: var(--accent);
+        }
+
+        .stat-number {
+            font-family: 'DM Serif Display', serif;
+            font-size: 3rem;
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        section {
+            padding: 6rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-tag {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.875rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+        }
+
+        .section-description {
+            font-size: 1.15rem;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .problem-solution {
+            background: var(--bg-alt);
+        }
+
+        .ps-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .ps-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ps-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .ps-card h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.75rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        .ps-card ul {
+            list-style: none;
+            color: var(--text-light);
+        }
+
+        .ps-card li {
+            padding: 0.75rem 0;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .ps-card li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+
+        .benefit-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.75rem;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.35rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .benefit-card p {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .how-it-works {
+            background: var(--primary);
+            color: white;
+        }
+
+        .how-it-works .section-tag {
+            color: var(--accent);
+        }
+
+        .how-it-works h2 {
+            color: white;
+        }
+
+        .how-it-works .section-description {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .step:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+        }
+
+        .step-number {
+            font-family: 'DM Serif Display', serif;
+            font-size: 3rem;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .step h3 {
+            color: white;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .step p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        .cta-section {
+            background: var(--bg-alt);
+            text-align: center;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--bg);
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            padding: 1.25rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'IBM Plex Sans', sans-serif;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(10, 77, 60, 0.25);
+        }
+
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        footer p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        @media (max-width: 768px) {
+            .ps-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-group {
+                flex-direction: column;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                text-align: center;
+            }
+
+            .hero-content {
+                padding: 6rem 0 3rem;
+            }
+        }
+
+        /* Scroll reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-content">
+            <div class="logo">Bovara</div>
+            <a href="#contact" class="nav-cta">Join Pilot Program</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-tag">BREAKTHROUGH BIOTECH</span>
+                <h1>The cost barrier to cultivated meat just fell</h1>
+                <p class="hero-subtitle">Serum-free culture media that reduces production costs by up to 70%, bringing cultivated meat to price parity with conventional alternatives.</p>
+                <div class="cta-group">
+                    <a href="#contact" class="btn-primary">Request Pilot Access</a>
+                    <a href="#how-it-works" class="btn-secondary">See How It Works</a>
+                </div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-number">70%</span>
+                        <span class="stat-label">Cost reduction vs. traditional media</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Serum-free formulation</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">$2-4</span>
+                        <span class="stat-label">Target price per liter at scale</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="problem-solution">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">THE CHALLENGE</span>
+                <h2>Culture media costs are blocking the industry</h2>
+            </div>
+            <div class="ps-grid">
+                <div class="ps-card reveal">
+                    <h3>The Problem</h3>
+                    <ul>
+                        <li>Culture media accounts for 55-95% of cultivated meat production costs</li>
+                        <li>Current serum-free alternatives cost $400-1000+ per liter</li>
+                        <li>Fetal bovine serum raises ethical and regulatory concerns</li>
+                        <li>Price parity with conventional meat remains out of reach</li>
+                        <li>Scaling is economically unfeasible at current prices</li>
+                    </ul>
+                </div>
+                <div class="ps-card reveal">
+                    <h3>Our Solution</h3>
+                    <ul>
+                        <li>Proprietary serum-free formulation optimized for cost</li>
+                        <li>Target retail price of $2-4 per liter at commercial scale</li>
+                        <li>Compatible with major cell lines (bovine, porcine, avian)</li>
+                        <li>Scalable manufacturing using existing infrastructure</li>
+                        <li>Enables cultivated meat at competitive market prices</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">KEY BENEFITS</span>
+                <h2>Built for the future of food</h2>
+                <p class="section-description">Our culture media is designed specifically to address the economic and technical challenges facing cultivated meat producers.</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card reveal">
+                    <div class="benefit-icon">💰</div>
+                    <h3>Dramatic Cost Reduction</h3>
+                    <p>70%+ cost savings compared to current serum-free options, making large-scale production economically viable for the first time.</p>
+                </div>
+                <div class="benefit-card reveal">
+                    <div class="benefit-icon">🧬</div>
+                    <h3>100% Serum-Free</h3>
+                    <p>Eliminates ethical concerns and regulatory hurdles associated with animal-derived serum while maintaining optimal cell growth.</p>
+                </div>
+                <div class="benefit-card reveal">
+                    <div class="benefit-icon">📈</div>
+                    <h3>Production Scalable</h3>
+                    <p>Formulated for manufacturing at scale using existing bioprocessing infrastructure—no specialized equipment required.</p>
+                </div>
+                <div class="benefit-card reveal">
+                    <div class="benefit-icon">🔬</div>
+                    <h3>Performance Optimized</h3>
+                    <p>Supports robust cell proliferation and differentiation across multiple livestock species and cell types.</p>
+                </div>
+                <div class="benefit-card reveal">
+                    <div class="benefit-icon">✅</div>
+                    <h3>Regulatory Ready</h3>
+                    <p>Designed with food-grade ingredients and compliance pathways in mind for faster regulatory approval.</p>
+                </div>
+                <div class="benefit-card reveal">
+                    <div class="benefit-icon">🌍</div>
+                    <h3>Sustainability Focused</h3>
+                    <p>Reduced resource inputs and waste compared to traditional media, supporting the environmental goals of cultivated meat.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">OUR APPROACH</span>
+                <h2>How we're making it possible</h2>
+                <p class="section-description">We've reimagined culture media formulation from the ground up, optimizing every component for cost-efficiency without compromising performance.</p>
+            </div>
+            <div class="steps">
+                <div class="step reveal">
+                    <span class="step-number">01</span>
+                    <h3>Smart Ingredient Selection</h3>
+                    <p>We identify cost-effective, food-grade alternatives to expensive proprietary growth factors and supplements.</p>
+                </div>
+                <div class="step reveal">
+                    <span class="step-number">02</span>
+                    <h3>Optimized Formulation</h3>
+                    <p>Our proprietary blend is fine-tuned for maximum cell performance at minimum input concentrations.</p>
+                </div>
+                <div class="step reveal">
+                    <span class="step-number">03</span>
+                    <h3>Scalable Manufacturing</h3>
+                    <p>Production processes designed to leverage commodity bioprocessing equipment and economies of scale.</p>
+                </div>
+                <div class="step reveal">
+                    <span class="step-number">04</span>
+                    <h3>Continuous Improvement</h3>
+                    <p>Ongoing R&D and customer feedback loops drive further cost reduction and performance gains.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">GET STARTED</span>
+                <h2>Join our pilot program</h2>
+                <p class="section-description">We're partnering with select cultivated meat companies to validate our media in real-world production environments. Share your details and we'll be in touch.</p>
+            </div>
+            <div class="form-container">
+                <p style="margin-bottom: 2rem; color: var(--text-light); line-height: 1.7;">
+                    Fill out our quick questionnaire to help us understand your needs and schedule a follow-up conversation.
+                </p>
+                <a href="https://forms.gle/yY4tdtirjwJUfvJM6" target="_blank" class="submit-btn" style="display: block; text-decoration: none; text-align: center;">
+                    Open Application Form
+                </a>
+                <p style="margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-light);">
+                    The form opens in a new tab and takes about 3 minutes to complete.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Bovara. Advancing the future of sustainable protein.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>
